@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+
+creditcard*.csv
+
+prediction_results.csv

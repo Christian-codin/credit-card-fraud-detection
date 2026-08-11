@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Credit Card Fraud Detection</title>
+</head>
+
+<body>
+
+    <h1>Credit Card Fraud Detection System</h1>
+
+    <h3>Upload a CSV file for prediction</h3>
+
+    <form action="/predict" method="post" enctype="multipart/form-data">
+
+        <input type="file" name="file" accept=".csv" required>
+
+        <br><br>
+
+        <button type="submit">
+            Predict
+        </button>
+
+    </form>
+
+</body>
+
+</html>

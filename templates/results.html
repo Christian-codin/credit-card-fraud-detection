@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Credit Card Fraud Detection Results</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 30px;
+            background-color: #f4f6f8;
+            color: #111;
+        }
+
+        /* =========================
+           PAGE TITLE
+        ========================= */
+
+        h1 {
+            text-align: center;
+            margin-bottom: 8px;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        /* =========================
+           SUMMARY CARDS
+        ========================= */
+
+        .summary-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 25px 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .summary-number {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .summary-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* =========================
+           BUTTONS
+        ========================= */
+
+        .button-container {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .download-btn,
+        .upload-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 5px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .download-btn {
+            background-color: #198754;
+            color: white;
+        }
+
+        .upload-btn {
+            background-color: #0d6efd;
+            color: white;
+        }
+
+        .download-btn:hover,
+        .upload-btn:hover {
+            opacity: 0.85;
+        }
+
+        /* =========================
+           TABLE CONTAINER
+        ========================= */
+
+        .table-container {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            overflow-x: auto;
+        }
+
+        /* =========================
+           TABLE
+        ========================= */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        thead {
+            background-color: #222;
+            color: white;
+        }
+
+        th {
+            padding: 14px 10px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 12px 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        /* =========================
+           STATUS
+        ========================= */
+
+        .legitimate {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        .fraudulent {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        /* =========================
+           RISK LEVEL
+        ========================= */
+
+        .low-risk {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        .medium-risk {
+            color: #fd7e14;
+            font-weight: bold;
+        }
+
+        .high-risk {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        /* =========================
+           PROBABILITY
+        ========================= */
+
+        .probability {
+            font-weight: 500;
+        }
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .summary-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .summary-container {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- =========================
+         PAGE TITLE
+    ========================= -->
+
+    <h1>
+        Credit Card Fraud Detection Results
+    </h1>
+
+    <div class="subtitle">
+        Machine learning analysis of uploaded transactions
+    </div>
+
+
+    <!-- =========================
+         SUMMARY CARDS
+    ========================= -->
+
+    <div class="summary-container">
+
+        <div class="summary-card">
+
+            <div class="summary-number">
+                {{ total_transactions }}
+            </div>
+
+            <div class="summary-label">
+                Total Transactions
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-number">
+                {{ legitimate_transactions }}
+            </div>
+
+            <div class="summary-label">
+                Legitimate Transactions
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-number">
+                {{ fraudulent_transactions }}
+            </div>
+
+            <div class="summary-label">
+                Fraudulent Transactions
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-number">
+                {{ fraud_rate }}%
+            </div>
+
+            <div class="summary-label">
+                Fraud Rate
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         BUTTONS
+    ========================= -->
+
+    <div class="button-container">
+
+        <a
+            href="/download"
+            class="download-btn"
+        >
+            Download Complete Results
+        </a>
+
+
+        <a
+            href="/"
+            class="upload-btn"
+        >
+            Upload Another File
+        </a>
+
+    </div>
+
+
+    <!-- =========================
+         RESULTS TABLE
+    ========================= -->
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Transaction ID
+                    </th>
+
+                    <th>
+                        Time
+                    </th>
+
+                    <th>
+                        Amount
+                    </th>
+
+                    <th>
+                        Prediction
+                    </th>
+
+                    <th>
+                        Status
+                    </th>
+
+                    <th>
+                        Fraud Probability
+                    </th>
+
+                    <th>
+                        Risk Level
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for result in results %}
+
+                <tr>
+
+                    <!-- TRANSACTION ID -->
+
+                    <td>
+                        {{ result["transaction"] }}
+                    </td>
+
+
+                    <!-- TIME -->
+
+                    <td>
+                        {{ result["time"] }}
+                    </td>
+
+
+                    <!-- AMOUNT -->
+
+                    <td>
+                        ${{ "%.2f"|format(result["amount"]) }}
+                    </td>
+
+
+                    <!-- PREDICTION -->
+
+                    <td>
+
+                        {% if result["prediction"] == 1 %}
+
+                            <span class="fraudulent">
+                                Fraudulent
+                            </span>
+
+                        {% else %}
+
+                            <span class="legitimate">
+                                Legitimate
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- STATUS -->
+
+                    <td>
+
+                        {% if result["prediction"] == 1 %}
+
+                            <span class="fraudulent">
+                                🚨 Fraudulent
+                            </span>
+
+                        {% else %}
+
+                            <span class="legitimate">
+                                ✅ Legitimate
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- FRAUD PROBABILITY -->
+
+                    <td class="probability">
+
+                        {{ "%.8f"|format(result["probability"]) }}%
+
+                    </td>
+
+
+                    <!-- RISK LEVEL -->
+
+                    <td>
+
+                        {% if result["risk"] == "High Risk" %}
+
+                            <span class="high-risk">
+                                🔴 High Risk
+                            </span>
+
+                        {% elif result["risk"] == "Medium Risk" %}
+
+                            <span class="medium-risk">
+                                🟠 Medium Risk
+                            </span>
+
+                        {% else %}
+
+                            <span class="low-risk">
+                                🟢 Low Risk
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+</body>
+
+</html>
